@@ -1,17 +1,37 @@
 # codemirror-lang-swipl
 
+This is Exercism's fork of [jcschuster/lang-prolog](https://github.com/jcschuster/lang-prolog),
+published as `@exercism/codemirror-lang-prolog`. It adds completion of the predicates and
+variables defined in the file, library predicates and snippets. The grammar is upstream's.
+
 [SWI-Prolog](https://www.swi-prolog.org) language support for
 [CodeMirror 6](https://codemirror.net/): a Lezer parser for SWI-Prolog 7+ syntax, with
 highlighting, indentation, folding and completion of built-in predicates.
 
 ```js
 import {EditorView, basicSetup} from "codemirror"
-import {prolog} from "codemirror-lang-swipl"
+import {prolog} from "@exercism/codemirror-lang-prolog"
 
 new EditorView({extensions: [basicSetup, prolog()], parent: document.body})
 ```
 
 `prolog()` returns the `LanguageSupport`; `prologLanguage` is the `LRLanguage`.
+
+## Completion
+
+`prolog()` adds `prologCompletion` as the language's completion source. It offers:
+
+- the variables of the current clause, when the word starts with an uppercase letter or `_`.
+- the predicates defined in the file, as `name/N`, and DCG nonterminals as `name//N`.
+- SWI-Prolog's built-in predicates, the most used library predicates (from `lists`,
+  `apply`, `aggregate`, `pairs`, `clpfd` and others) with their arity, and the
+  alphanumeric operators such as `is` and `mod`.
+- snippets for a rule, a fact, a DCG rule and directives where a new clause starts, and
+  snippets for if-then-else, `findall`, `forall`, `format`, `maplist` and `catch` inside
+  a clause.
+
+It offers nothing inside comments, strings or quoted atoms. `clauseSnippets`,
+`goalSnippets` and `globalOptions` are exported for use in other completion sources.
 
 ## What it parses
 

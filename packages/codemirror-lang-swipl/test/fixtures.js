@@ -1,7 +1,7 @@
 import {prolog, prologLanguage} from "../dist/index.js"
 import {highlightTree, tagHighlighter, getStyleTags, tags as t} from "@lezer/highlight"
 import {EditorState} from "@codemirror/state"
-import {getIndentation, foldable} from "@codemirror/language"
+import {getIndentation, foldable, ensureSyntaxTree} from "@codemirror/language"
 import {CompletionContext} from "@codemirror/autocomplete"
 import assert from "assert"
 import * as fs from "fs"
@@ -92,7 +92,12 @@ describe("highlighting", () => {
 })
 
 describe("editing", () => {
-  const state = doc => EditorState.create({doc, extensions: [prolog()]})
+  // Finish the parse, because `EditorState.create` only parses for a short time.
+  const state = doc => {
+    const s = EditorState.create({doc, extensions: [prolog()]})
+    ensureSyntaxTree(s, doc.length, 5000)
+    return s.update({}).state
+  }
   const indentAt = (doc, line) => { const s = state(doc); return getIndentation(s, s.doc.line(line).from) }
 
   it("indents the body under the head and dedents after the end", () => {

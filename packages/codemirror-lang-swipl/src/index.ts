@@ -1,6 +1,6 @@
 import {parser} from "./prolog.grammar"
 import {prologHighlighting} from "./highlight"
-import {builtins} from "./tables"
+import {prologCompletion} from "./complete"
 import {
   LRLanguage,
   LanguageSupport,
@@ -10,7 +10,6 @@ import {
   delimitedIndent,
   TreeIndentContext,
 } from "@codemirror/language"
-import {completeFromList, ifNotIn} from "@codemirror/autocomplete"
 import type {SyntaxNode} from "@lezer/common"
 
 const clauses = "Directive Rule Fact"
@@ -53,12 +52,10 @@ export const prologLanguage = LRLanguage.define({
   },
 })
 
-const builtinCompletion = ifNotIn(
-  ["LineComment", "BlockComment", "QuotedAtom", "String", "BackquoteString", "QuasiQuotation"],
-  completeFromList(builtins.map(([label, arity]) => ({label, detail: `/${arity}`, type: "function"}))),
-)
+export {prologCompletion, clauseSnippets, goalSnippets, globalOptions} from "./complete"
 
-/// SWI-Prolog language support for CodeMirror, with completion of built-in predicates.
+/// SWI-Prolog language support for CodeMirror, with completion of built-in predicates,
+/// snippets, and the predicates and variables defined in the file.
 export function prolog() {
-  return new LanguageSupport(prologLanguage, prologLanguage.data.of({autocomplete: builtinCompletion}))
+  return new LanguageSupport(prologLanguage, prologLanguage.data.of({autocomplete: prologCompletion}))
 }

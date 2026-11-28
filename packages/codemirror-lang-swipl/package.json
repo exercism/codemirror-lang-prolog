@@ -1,5 +1,5 @@
 {
-  "name": "codemirror-lang-swipl",
+  "name": "@exercism/codemirror-lang-prolog",
   "version": "0.1.1",
   "keywords": [
     "codemirror",
@@ -41,7 +41,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jcschuster/lang-prolog.git",
+    "url": "git+https://github.com/exercism/lang-prolog.git",
     "directory": "packages/codemirror-lang-swipl"
   },
   "license": "MIT"

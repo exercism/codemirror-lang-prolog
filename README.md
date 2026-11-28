@@ -4,6 +4,10 @@ Editor language support for [SWI-Prolog](https://www.swi-prolog.org):
 [`codemirror-lang-swipl`](packages/codemirror-lang-swipl), a CodeMirror 6 language with a
 hand-written Lezer grammar. Its README says what it parses and what it does not.
 
+This is Exercism's fork. Our work is on the `exercism` branch, where the package is named
+`@exercism/codemirror-lang-prolog` and adds completion of the names defined in the file,
+library predicates and snippets. `main` follows upstream.
+
 ## Working on it
 
 The devshell (`nix develop`, or direnv) has every tool, `swipl` included. Then:
