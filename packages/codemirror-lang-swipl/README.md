@@ -1,12 +1,9 @@
-# codemirror-lang-swipl
-
-This is Exercism's fork of [jcschuster/lang-prolog](https://github.com/jcschuster/lang-prolog),
-published as `@exercism/codemirror-lang-prolog`. It adds completion of the predicates and
-variables defined in the file, library predicates and snippets. The grammar is upstream's.
+# @exercism/codemirror-lang-prolog
 
 [SWI-Prolog](https://www.swi-prolog.org) language support for
 [CodeMirror 6](https://codemirror.net/): a Lezer parser for SWI-Prolog 7+ syntax, with
-highlighting, indentation, folding and completion of built-in predicates.
+highlighting, indentation, folding and completion. Exercism uses it in the Prolog editor on
+[exercism.org](https://exercism.org).
 
 ```sh
 npm install @exercism/codemirror-lang-prolog

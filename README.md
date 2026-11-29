@@ -1,11 +1,10 @@
-# lang-prolog
+# @exercism/codemirror-lang-prolog
 
-Editor language support for [SWI-Prolog](https://www.swi-prolog.org):
-[`codemirror-lang-swipl`](packages/codemirror-lang-swipl), a CodeMirror 6 language with a
-hand-written Lezer grammar. Its README lists what it parses and what it leaves out.
-
-This is Exercism's fork. The package is named `@exercism/codemirror-lang-prolog`. It adds
-completion of the names defined in the file, library predicates and snippets.
+This repo gives CodeMirror 6 support for [SWI-Prolog](https://www.swi-prolog.org), with a
+hand-written Lezer grammar. Exercism uses it in the Prolog editor on [exercism.org](https://exercism.org).
+The package is in [`packages/codemirror-lang-swipl`](packages/codemirror-lang-swipl), and is
+published as `@exercism/codemirror-lang-prolog`. Its README describes the completion, and lists
+what the grammar parses and what it leaves out.
 
 ## Install
 
@@ -45,3 +44,8 @@ Set `version` in `packages/codemirror-lang-swipl/package.json`, add its section 
 (`v1.0.0`, say). The tag starts `.github/workflows/publish.yml`. The workflow checks that the tag matches the
 package's version, builds and tests the package, and publishes it to npm as
 `@exercism/codemirror-lang-prolog`.
+
+## Contributing
+
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+Be sure to read the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
