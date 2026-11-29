@@ -6,29 +6,12 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   publish:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Reads the pnpm version from packageManager in package.json.
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-          registry-url: https://registry.npmjs.org
-      - name: Check the tag matches the package version
-        run: |
-          expected="v$(node -p "require('./packages/codemirror-lang-swipl/package.json').version")"
-          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
-            echo "The tag $GITHUB_REF_NAME does not match packages/codemirror-lang-swipl/package.json ($expected)."
-            exit 1
-          fi
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm -r run build
-      - run: pnpm -r test
-      - run: npm publish --access public
-        working-directory: packages/codemirror-lang-swipl
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    uses: exercism/github-actions/.github/workflows/npm-publish.yml@24eaffc2219bda03ef96c9953daa56975a1cc353
+    with:
+      package_manager: pnpm
+      packages: packages/codemirror-lang-swipl
+      build: pnpm -r run build
