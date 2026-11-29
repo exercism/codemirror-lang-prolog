@@ -47,12 +47,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/exercism/lang-prolog.git",
+    "url": "git+https://github.com/exercism/codemirror-lang-prolog.git",
     "directory": "packages/codemirror-lang-swipl"
   },
-  "homepage": "https://github.com/exercism/lang-prolog#readme",
+  "homepage": "https://github.com/exercism/codemirror-lang-prolog#readme",
   "bugs": {
-    "url": "https://github.com/exercism/lang-prolog/issues"
+    "url": "https://github.com/exercism/codemirror-lang-prolog/issues"
   },
   "publishConfig": {
     "access": "public"
