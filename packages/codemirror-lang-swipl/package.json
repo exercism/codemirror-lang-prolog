@@ -1,6 +1,6 @@
 {
   "name": "@exercism/codemirror-lang-prolog",
-  "version": "0.1.1",
+  "version": "1.0.0",
   "keywords": [
     "codemirror",
     "lezer",
@@ -21,6 +21,12 @@
     "require": "./dist/index.cjs"
   },
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
   "sideEffects": false,
   "dependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -43,6 +49,13 @@
     "type": "git",
     "url": "git+https://github.com/exercism/lang-prolog.git",
     "directory": "packages/codemirror-lang-swipl"
+  },
+  "homepage": "https://github.com/exercism/lang-prolog#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lang-prolog/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "license": "MIT"
 }

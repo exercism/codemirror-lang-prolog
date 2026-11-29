@@ -14,7 +14,7 @@ The devshell (`nix develop`, or direnv) has every tool, including `swipl`. In th
 ```sh
 pnpm install
 pnpm generate                  # tables from swipl: spec/prolog/, src/tables.ts
-.github/scripts/test-all.sh    # every check CI runs
+.github/scripts/test-all.sh    # every check, including swipl and the corpus
 ```
 
 `pnpm corpus` parses SWI-Prolog's own library (see `tools/corpus.mjs`) and compares the
@@ -23,6 +23,18 @@ results with `tools/check.pl`, a reference reader.
 The tables come from the `swi-prolog` version pinned in `flake.lock`. To move to a newer one,
 run `nix flake update`, run `pnpm generate` in the new devshell, and commit the table diff.
 
+Without the devshell, Node 24 and pnpm (the version in `packageManager` in `package.json`)
+are enough to build and test the package:
+
+```sh
+pnpm install
+pnpm -r run build
+pnpm -r test
+```
+
 ## Releasing
 
-See `.github/workflows/release.yml`.
+Set `version` in `packages/codemirror-lang-swipl/package.json`, add its section to
+`CHANGELOG.md`, and merge the change into `main`. Then push a tag of the same version
+(`v1.0.0`, say). `.github/workflows/publish.yml` checks the tag against the package's
+version, builds and tests it, and publishes it to npm as `@exercism/codemirror-lang-prolog`.

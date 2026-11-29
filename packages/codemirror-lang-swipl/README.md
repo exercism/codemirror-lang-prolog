@@ -8,6 +8,10 @@ variables defined in the file, library predicates and snippets. The grammar is u
 [CodeMirror 6](https://codemirror.net/): a Lezer parser for SWI-Prolog 7+ syntax, with
 highlighting, indentation, folding and completion of built-in predicates.
 
+```sh
+npm install @exercism/codemirror-lang-prolog
+```
+
 ```js
 import {EditorView, basicSetup} from "codemirror"
 import {prolog} from "@exercism/codemirror-lang-prolog"
@@ -63,6 +67,11 @@ The tests check every token class and clause kind, and parse the `.pl` files of
 SWI-Prolog's own library: each file that SWI-Prolog's reader accepts must parse without
 error nodes and into as many clauses as SWI-Prolog reads terms. Exceptions are listed in
 `test/KNOWN.md`.
+
+## Building and testing
+
+From the root of the repository, run `pnpm install` (which also builds the package into
+`dist/`), then `pnpm -r run build` to rebuild it and `pnpm -r test` to run the tests.
 
 ## Files
 
