@@ -7,6 +7,12 @@ hand-written Lezer grammar. Its README lists what it parses and what it leaves o
 This is Exercism's fork. The package is named `@exercism/codemirror-lang-prolog`. It adds
 completion of the names defined in the file, library predicates and snippets.
 
+## Install
+
+```sh
+npm install @exercism/codemirror-lang-prolog
+```
+
 ## Working on it
 
 The devshell (`nix develop`, or direnv) has every tool, including `swipl`. In the devshell, run:
@@ -23,8 +29,8 @@ results with `tools/check.pl`, a reference reader.
 The tables come from the `swi-prolog` version pinned in `flake.lock`. To move to a newer one,
 run `nix flake update`, run `pnpm generate` in the new devshell, and commit the table diff.
 
-Without the devshell, Node 24 and pnpm (the version in `packageManager` in `package.json`)
-are enough to build and test the package:
+If you don't use the devshell, install Node 24 and pnpm (the version given in `packageManager`
+in `package.json`). That is enough to build and test the package:
 
 ```sh
 pnpm install
@@ -36,5 +42,6 @@ pnpm -r test
 
 Set `version` in `packages/codemirror-lang-swipl/package.json`, add its section to
 `CHANGELOG.md`, and merge the change into `main`. Then push a tag of the same version
-(`v1.0.0`, say). `.github/workflows/publish.yml` checks the tag against the package's
-version, builds and tests it, and publishes it to npm as `@exercism/codemirror-lang-prolog`.
+(`v1.0.0`, say). The tag starts `.github/workflows/publish.yml`. The workflow checks that the tag matches the
+package's version, builds and tests the package, and publishes it to npm as
+`@exercism/codemirror-lang-prolog`.
