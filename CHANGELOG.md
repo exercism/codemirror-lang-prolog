@@ -10,6 +10,12 @@ The SWI-Prolog version the operator and built-in tables come from is recorded in
 
 ## [Unreleased]
 
+## [1.0.0]
+
+This is Exercism's first release of the package, published as
+`@exercism/codemirror-lang-prolog`. It adds completion of the names defined in
+the file, library predicates and snippets.
+
 ## [0.1.1] - 2026-11-12
 
 ### Changed
